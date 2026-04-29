@@ -1,0 +1,7 @@
+.env
+data/revops.db
+data/revops.db-wal
+data/revops.db-shm
+logs/
+__pycache__/
+.streamlit/secrets.toml

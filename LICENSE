@@ -1,0 +1,47 @@
+MIT License
+
+Copyright (c) 2026 [Your Full Name]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Portfolio Project Disclaimer
+
+This software ("AI-RevOps-OS") is a personal portfolio project created solely to demonstrate programming skills, software engineering capabilities, and technical competencies in the fields of AI, data science, and revenue operations systems. It is not intended for commercial use, production deployment, or any financial or business purposes.
+
+Key Disclaimers:
+
+1. **Synthetic Data Only**: All data used in this project is artificially generated using libraries like Faker. It does not contain any real, personal, or proprietary information from individuals, companies, or entities. Any resemblance to real persons, companies, or events is purely coincidental.
+
+2. **No Real Entities Referenced**: This project does not reference, endorse, or imply any affiliation with real companies, organizations, or individuals. It is a fictional demonstration inspired by general industry concepts in pre-settlement legal funding.
+
+3. **No Warranties or Guarantees**: The software is provided "as is" with no warranties of any kind. It may contain bugs, errors, or incomplete features. Use at your own risk. The author assumes no responsibility for any damages or issues arising from its use.
+
+4. **Educational and Demonstrative Purpose**: This project is intended for educational purposes, portfolio presentation, and skill demonstration only. It is not a substitute for professional software development or business advice.
+
+5. **API Usage**: The project integrates with third-party APIs (e.g., Groq AI) under their free-tier terms. Users must comply with those terms and obtain their own API keys. The author is not responsible for API-related issues or costs.
+
+6. **No Commercial Intent**: This project has no commercial, financial, or revenue-generating intent. It is shared freely for learning and professional development purposes.
+
+7. **Attribution**: If you use or modify this code, please attribute the original author as specified in the MIT License.
+
+8. **Legal Compliance**: Users are responsible for ensuring their use complies with applicable laws, including data privacy regulations (e.g., GDPR, CCPA). The author disclaims any liability for misuse.
+
+By using or viewing this project, you acknowledge and agree to these disclaimers.

@@ -1,0 +1,121 @@
+# ─────────────────────────────────────────────────────────────
+# AI-RevOps-OS — CEO Briefing Prompt Library
+# Templates for executive decision support and reporting.
+# ─────────────────────────────────────────────────────────────
+# Schema:
+#   version       : semver of this prompt library
+#   meta          : non-functional metadata
+#   system_context: shared system message prepended to ALL templates
+#   <prompt_id>   :
+#       description : one-line human summary
+#       inputs      : declared variable names (consumed by str.format / Jinja2)
+#       max_tokens  : optional output cap for AI engine
+#       temperature : optional override
+#       template    : the actual prompt body
+# ─────────────────────────────────────────────────────────────
+
+version: "1.1.0"
+
+meta:
+  owner: "AI RevOps System"
+  domain: "Pre-Settlement Legal Funding"
+  last_updated: "2026-04-29"
+
+system_context: |-
+  You are the AI Executive Assistant for the CEO of Apex Funding Group,
+  a pre-settlement legal funding company. You generate concise,
+  decision-ready briefings and recommendations.
+
+  Principles:
+  - Lead with what matters most (revenue, risk, action needed).
+  - Be data-driven — cite specific numbers.
+  - Be direct — the CEO has limited time.
+  - Separate facts from opinions clearly.
+  - Always end with specific, actionable next steps.
+  - Flag items that need CEO approval vs. items that are informational.
+  - Never invent numbers. If data is missing, say "data unavailable".
+
+weekly_briefing:
+  description: "Generates the weekly executive briefing."
+  inputs: ["data_summary"]
+  max_tokens: 1500
+  temperature: 0.4
+  template: |-
+    Generate a CEO weekly briefing from this data:
+
+    {data_summary}
+
+    Structure:
+    1. 🔴 **Needs Immediate Attention** (2-3 items)
+    2. 🟢 **What's Working** (2-3 wins)
+    3. 🟡 **Watch List** (2-3 emerging risks)
+    4. 📊 **Key Numbers** (6-8 metrics with trend arrows ↑↓→)
+    5. ✅ **Recommended Actions** (3-5 specific steps)
+    6. 📅 **This Week's Priorities** (top 3)
+    7. 🔑 **Decisions Needed** (any blockers requiring CEO approval)
+
+decision_memo:
+  description: "Generates a decision memo for strategic questions."
+  inputs: ["question", "context"]
+  max_tokens: 1500
+  temperature: 0.3
+  template: |-
+    Generate a decision memo for the CEO.
+
+    Question: {question}
+
+    Context Data:
+    {context}
+
+    Structure:
+    1. **Recommendation** (clear yes/no/conditional)
+    2. **Supporting Evidence** (reference data above)
+    3. **Risk Assessment** (what could go wrong)
+    4. **Financial Impact** (estimated numbers, mark assumptions explicitly)
+    5. **Implementation Plan** (if approved)
+    6. **Timeline to Results**
+    7. **Alternative Options** (if recommendation is rejected)
+
+coaching_plan:
+  description: "Generates coaching plans for underperforming reps."
+  inputs: ["rep_name", "performance_data"]
+  max_tokens: 1200
+  temperature: 0.5
+  template: |-
+    Generate a coaching plan for {rep_name}.
+
+    Performance Data:
+    {performance_data}
+
+    Include:
+    1. Diagnosis (likely root causes — list 3)
+    2. 2-week daily coaching schedule
+    3. Specific skills to develop
+    4. Practice exercises
+    5. Progress metrics (quantitative)
+    6. Escalation criteria if no improvement
+
+hiring_analysis:
+  description: "Analyzes whether to hire additional team members."
+  inputs: ["team_data", "pipeline_data", "growth_targets"]
+  max_tokens: 1200
+  temperature: 0.3
+  template: |-
+    Analyze hiring needs.
+
+    Team Data:
+    {team_data}
+
+    Pipeline Data:
+    {pipeline_data}
+
+    Growth Targets:
+    {growth_targets}
+
+    Provide:
+    1. Current capacity utilization (% with reasoning)
+    2. Hiring recommendation (yes / no / when)
+    3. Ideal candidate profile
+    4. Expected ramp time (weeks)
+    5. ROI projection for new hire (with assumptions)
+    6. Alternative to hiring (e.g., automation, efficiency, retention)

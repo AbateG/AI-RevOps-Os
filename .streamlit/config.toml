@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────
+# AI-RevOps-OS — Streamlit Configuration
+# Documentation: https://docs.streamlit.io/library/advanced-features/configuration
+# ─────────────────────────────────────────────────────────────
+
+[theme]
+base                    = "dark"
+primaryColor            = "#1B6B93"
+backgroundColor         = "#0E1117"
+secondaryBackgroundColor = "#1A1F2E"
+textColor               = "#FAFAFA"
+font                    = "sans serif"
+
+[server]
+headless                = true
+port                    = 8501
+address                 = "0.0.0.0"          # Bind explicitly (containers/cloud)
+enableCORS              = true                # Keep enabled unless reverse-proxied
+enableXsrfProtection    = true                # CRITICAL — prevents CSRF
+maxUploadSize           = 50                  # MB — limit DoS via uploads
+maxMessageSize          = 50                  # MB
+fileWatcherType         = "auto"
+runOnSave               = false               # Avoid surprise reruns in prod
+
+[browser]
+gatherUsageStats        = false               # Privacy
+serverAddress           = "localhost"
+
+[client]
+showErrorDetails        = false               # Don't leak stack traces to users
+toolbarMode             = "minimal"           # Hide "Deploy"/edit hints in prod
+
+[runner]
+magicEnabled            = true
+fastReruns              = true
+enforceSerializableSessionState = true        # Catch bugs early
+
+[logger]
+level                   = "info"              # Use "warning" or "error" in prod
+messageFormat           = "%(asctime)s %(levelname)-7s %(name)s : %(message)s"

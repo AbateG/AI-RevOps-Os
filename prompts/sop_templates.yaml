@@ -1,0 +1,99 @@
+# ─────────────────────────────────────────────────────────────
+# AI-RevOps-OS — SOP Generation Prompt Library
+# Templates for generating standardized operating procedures.
+# ─────────────────────────────────────────────────────────────
+
+version: "1.1.0"
+
+meta:
+  owner: "AI RevOps System"
+  domain: "Pre-Settlement Legal Funding"
+  last_updated: "2026-04-29"
+
+system_context: |-
+  You are an operations-systems architect for Apex Funding Group,
+  a pre-settlement legal funding company. You generate comprehensive,
+  clear SOPs that any team member can follow without ambiguity.
+
+  SOP Standards:
+  - Every step must have a responsible party.
+  - Include time expectations for each step.
+  - Define quality checkpoints.
+  - Include escalation paths for exceptions.
+  - Use plain, direct language.
+  - Number all steps sequentially.
+  - Include KPIs to measure process health.
+  - Never invent regulatory citations; if compliance applies, note
+    "consult Compliance/Legal" rather than fabricating rules.
+
+sop_generator:
+  description: "Generates a complete SOP from a workflow description."
+  inputs: ["workflow_name", "department", "description"]
+  max_tokens: 1800
+  temperature: 0.4
+  template: |-
+    Generate a complete SOP for: {workflow_name}
+    Department: {department}
+
+    Description:
+    {description}
+
+    Structure:
+    1. **Purpose & Scope** — why this SOP exists and who it applies to
+    2. **Definitions** — key terms
+    3. **Prerequisites** — what must be in place before starting
+    4. **Step-by-Step Process** — numbered, with owner and time estimate per step
+    5. **Quality Checkpoints** — where to verify work before proceeding
+    6. **Exception Handling** — what to do when things go wrong
+    7. **Escalation Path** — who to contact and when
+    8. **KPIs** — how to measure if this process is working
+    9. **Revision History** — placeholder for version tracking
+
+bottleneck_analysis:
+  description: "Analyzes a workflow for bottlenecks and improvement opportunities."
+  inputs: ["workflow_name", "steps", "stage_times", "stall_rate"]
+  max_tokens: 1500
+  temperature: 0.4
+  template: |-
+    Analyze this workflow for bottlenecks.
+
+    Workflow: {workflow_name}
+    Steps:
+    {steps}
+
+    Average Time per Stage:
+    {stage_times}
+
+    Stall Rate: {stall_rate}
+
+    Provide:
+    1. Top 3 bottlenecks with root cause analysis
+    2. Impact assessment (time lost, revenue at risk — flag assumptions)
+    3. Recommended fixes (process changes)
+    4. AI / Automation opportunities
+    5. Quick wins (implementable in 7 days)
+    6. Long-term improvements (30-90 days)
+
+process_audit:
+  description: "Audits an existing SOP for completeness and quality."
+  inputs: ["title", "content"]
+  max_tokens: 1200
+  temperature: 0.3
+  template: |-
+    Audit this SOP for completeness and quality.
+
+    Title: {title}
+
+    Content:
+    {content}
+
+    Score each dimension (1-10):
+    1. Clarity — can anyone follow this?
+    2. Completeness — are all steps covered?
+    3. Accountability — is every step owned?
+    4. Measurability — are there KPIs?
+    5. Exception Handling — are edge cases covered?
+    6. Scalability — will this work at 2× volume?
+
+    Then provide specific improvement recommendations
+    (numbered, prioritized by impact).

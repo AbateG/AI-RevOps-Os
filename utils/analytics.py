@@ -4,15 +4,23 @@ Advanced analytics and ML models for AI-RevOps-OS.
 from __future__ import annotations
 
 import pandas as pd
-from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
+
+try:
+    from sklearn.linear_model import LinearRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import mean_squared_error
+    SKLEARN_AVAILABLE = True
+except ImportError:
+    SKLEARN_AVAILABLE = False
 
 from utils.db import query_df
 
 
-def train_conversion_model() -> LinearRegression:
+def train_conversion_model() -> LinearRegression | None:
     """Train a simple model to predict funding amount based on case data."""
+    if not SKLEARN_AVAILABLE:
+        return None
+
     # Fetch data
     sql = """
     SELECT c.case_type, c.funding_amount, c.settlement_value, a.practice_areas

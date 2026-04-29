@@ -42,7 +42,7 @@ for _d in (DATA_DIR, LOGS_DIR):
 # ─────────────────────────────────────────────────────────────
 # COMPANY SIMULATION
 # ─────────────────────────────────────────────────────────────
-COMPANY_NAME:     Final[str] = "Apex Funding Group"
+COMPANY_NAME:     Final[str] = "Elysium Legal Funding"
 COMPANY_TAGLINE:  Final[str] = "AI-Powered Revenue Operations for Pre-Settlement Funding"
 COMPANY_INDUSTRY: Final[str] = "Pre-Settlement Legal Funding (Non-Recourse Advances)"
 
